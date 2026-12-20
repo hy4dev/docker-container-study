@@ -7,7 +7,7 @@
     ```powershell
     wsl --version
     ```
-- If WSL is not installed on your laptop, please check
+- If WSL is not installed, based on the error shown by the output, search from the Internet on how to fix the installation.
 - If WSL is installed, now check on the installed Linux OS, as per command below:
 
     ```powershell
