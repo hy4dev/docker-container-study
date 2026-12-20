@@ -1,5 +1,6 @@
 # Setting Up a Working Environment
-- If you are a Windows user, the best way to start learning DevOps is by using Windows Subsystem for Linux (WSL).
+- Please note that the scope is limited to the Windows users.
+- For a Windows user, the best way to start learning DevOps is by using **Windows Subsystem for Linux (WSL)**.
 - WSL is a feature in Windows that allows you to run a Linux environment directly inside your Windows computer, without needing to install Linux as a separate operating system or use a traditional virtual machine.
 - To check whether or not WSL is installed on your Windows laptop, open Terminal or PowerShell and type the following command:
 
@@ -34,7 +35,7 @@
 ## Installing and Using a Package Manager
 - The easiest way to install software on a Linux, macOS, or Windows laptop is to use a good package manager. 
 - On macOS, most people use Homebrew, while on Windows, the Windows package manager (winget) or Chocolatey are good choices.
-- Since, we are going to use WSL Ubuntu, the package managers of macOS and Windows are not discussed here. 
+- Since we are going to use WSL Ubuntu, the package managers of macOS and Windows are not discussed here. 
 - A Debian-based Linux distribution such as Ubuntu has the package manager **apt**, which is widely used and installed by default.
 
 ## Installing Git
@@ -51,30 +52,30 @@
     ```
 
 ## Installing VS Code
-- Since we are going to use WSL Ubuntu, we may install VS Code by downloading the respective installer from https://code.visualstudio.com/docs/setup/windows and execute the installer.
-- Please note that the installation is on local disk, not on WSL Ubuntu, but the installed VS Code is still able to connect to WSL Ubuntu.
-- Alternatively, we may install VS Code on WSL Ubuntu by using Snap.
-- Most Debian and Ubuntu systems come with Snap pre-installed and you may verify it by executing command below:
+- Since we are going to use WSL Ubuntu, we may install VS Code by downloading and running the respective installer from https://code.visualstudio.com/docs/setup/windows.
+- Once installed, open VS Code, click the Extensions icon on the left sidebar, search for WSL, and install Microsoft's WSL extension.
+- Please note that the VS Code installation target is on Windows's local disk, not on WSL Ubuntu.
+- So, without WSL extension, VS Code is unable to communicate with WSL Ubuntu.
+- To verify whether or not VS Code is connected to WSL Ubuntu, look at the bottom-left conner of VS Code interface.
+- It should indicate *WSL: Ubuntu* but if not, click on it and then select *Connect to WSL*.
+
+## Installing Docker Desktop
+- Like VS Code installation, we may install Docker Desktop by downloading and running the installer from https://www.docker.com/get-started/.
+- Once installed, we need to enable WSL integration from Docker Desktop's settings.
+- After that, restart Docker Desktop and execute the following command from WSL Ubuntu:
 
     ```bash
-    snap --version
+    docker version
     ```
 
-- If Snap is not installed, you will need to install it.
+- We can see that from the output, it consists of two parts – a client and a server.
+- To see whether you can run containers, enter the following command:
 
     ```bash
-    sudo apt update
-    sudo apt install snapd
+    docker container run hello-world
     ```
-
-- Now, to install VS Code via Snap, execute the following:
-
-    ```bash
-    sudo snap install --classic code
-    ```
-
-- Once VS Code has been installed successfully (via Snap or installer), verify the installation:
-
-    ```bash
-    code --version
-    ```
+    
+- By referring to the output, you will have noticed that Docker didn't find an image called *hello
+world:latest* locally, and thus decided to download it from a Docker image registry. 
+- Once downloaded, Docker Engine created a container from the image and ran it. 
+- The application runs inside the container and then outputs all the text, starting with *Hello from Docker!*
