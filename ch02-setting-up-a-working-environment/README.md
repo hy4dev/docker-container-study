@@ -79,3 +79,12 @@
 world:latest* locally, and thus decided to download it from a Docker image registry. 
 - Once downloaded, Docker Engine created a container from the image and ran it. 
 - The application runs inside the container and then outputs all the text, starting with *Hello from Docker!*
+- This is proof that Docker is installed and working correctly on your machine.
+- Let us try another funny test image that is usually used to check the Docker installation.
+
+    ```bash
+    docker container run rancher/cowsay <any-text>
+    ```
+
+- Now, open Docker Desktop, click on **Containers** tab, and see the list of containers found in the Docker system.
+- If you realize, these are the containers that were previously created from the *hello-world* and *rancher/cowsay* Docker images.
