@@ -1,8 +1,10 @@
-# Setting Up a Working Environment
-- Please note that the scope is limited to the Windows users.
-- For a Windows user, the best way to start learning DevOps is by using **Windows Subsystem for Linux (WSL)**.
+# Setting Up a Local Working Environment
+- Our local working environment is on Linux based OS such as Ubuntu which is installed on Windows Subsystem for Linux (WSL).
+- So, our local machine must be installed with Windows 11 and able to support the minimum requirements to run WSL.
+
+## Installing Windows Subsystem for Linux (WSL)
 - WSL is a feature in Windows that allows you to run a Linux environment directly inside your Windows computer, without needing to install Linux as a separate operating system or use a traditional virtual machine.
-- To check whether or not WSL is installed on your Windows laptop, open Terminal or PowerShell and type the following command:
+- To check whether or not WSL is installed on your Windows machine, open Terminal or PowerShell and type the following command:
 
     ```powershell
     wsl --version
@@ -20,22 +22,24 @@
     wsl -l -v
     ```
 
-- If there is no installed Linux OS, you may install the default Ubuntu Linux OS on WSL by entering the following command:
+- If there is no installed Linux OS, you may install the default Ubuntu Linux OS on WSL by executing the following command:
 
     ```powershell
     wsl --install
     ```
 
-- Once installation is done, you may finf and launch Ubuntu OS from Windows start menu or simply by entering the following command: 
+- Once installation is done, you may find and launch Ubuntu OS from Windows start menu or simply by executing the following command: 
 
     ```powershell
     wsl
     ```
 
+- Now, you are running Ubuntu OS on Windows and you are able to use both OSes at the same time.
+
 ## Installing and Using a Package Manager
-- The easiest way to install software on a Linux, macOS, or Windows laptop is to use a good package manager. 
+- The easiest way to install software on a Linux, macOS, or Windows machine is to use a good package manager. 
 - On macOS, most people use Homebrew, while on Windows, the Windows package manager (winget) or Chocolatey are good choices.
-- Since we are going to use WSL Ubuntu, the package managers of macOS and Windows are not discussed here. 
+- Since the OS of our working environment is Ubuntu which installed on WSL (WSL Ubuntu), the package managers of macOS and Windows are not discussed here. 
 - A Debian-based Linux distribution such as Ubuntu has the package manager **apt**, which is widely used and installed by default.
 
 ## Installing Git
@@ -45,23 +49,23 @@
     sudo apt update && sudo apt install -y git
     ```
 
-- Once Git is installed, verify that it is working.
+- Verify the installation once Git is installed:
 
     ```bash
     git --version
     ```
 
 ## Installing VS Code
-- Since we are going to use WSL Ubuntu, we may install VS Code by downloading and running the respective installer from https://code.visualstudio.com/docs/setup/windows.
+- Since our local machine is a Windows based, we may install VS Code by downloading and running the respective Windows installer from https://code.visualstudio.com/docs/setup/windows.
 - Once installed, open VS Code, click the Extensions icon on the left sidebar, search for WSL, and install Microsoft's WSL extension.
-- Please note that the VS Code installation target is on Windows's local disk, not on WSL Ubuntu.
+- Please note that the VS Code is installed on Windows OS, not on WSL Ubuntu.
 - So, without WSL extension, VS Code is unable to communicate with WSL Ubuntu.
 - To verify whether or not VS Code is connected to WSL Ubuntu, look at the bottom-left conner of VS Code interface.
-- It should indicate *WSL: Ubuntu* but if not, click on it and then select *Connect to WSL*.
+- It should indicate *WSL: Ubuntu*, but if not, click on it and then select *Connect to WSL*.
 
 ## Installing Docker Desktop
 - Like VS Code installation, we may install Docker Desktop by downloading and running the installer from https://www.docker.com/get-started/.
-- Once installed, we need to enable WSL integration from Docker Desktop's settings.
+- Once installed, we need to enable WSL integration from Docker Desktop settings.
 - After that, restart Docker Desktop and execute the following command from WSL Ubuntu:
 
     ```bash
@@ -75,8 +79,7 @@
     docker container run hello-world
     ```
     
-- By referring to the output, you will have noticed that Docker didn't find an image called *hello
-world:latest* locally, and thus decided to download it from a Docker image registry. 
+- By referring to the output, you will have noticed that Docker did not find an image called *hello-world:latest* locally, and thus decided to download it from a Docker image registry. 
 - Once downloaded, Docker Engine created a container from the image and ran it. 
 - The application runs inside the container and then outputs all the text, starting with *Hello from Docker!*
 - This is proof that Docker is installed and working correctly on your machine.
